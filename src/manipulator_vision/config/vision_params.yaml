@@ -1,5 +1,5 @@
 vision_params:
-  camera_index: 0                # USB camera / DroidCam / Iriun index (/dev/video0 -> 0)
+  camera_index: 2               # USB camera / DroidCam / Iriun index (/dev/video0 -> 0)
   frame_width: 640
   frame_height: 480
 
