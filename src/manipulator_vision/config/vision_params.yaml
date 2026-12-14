@@ -1,0 +1,24 @@
+vision_params:
+  camera_index: 0                # USB camera / DroidCam / Iriun index (/dev/video0 -> 0)
+  frame_width: 640
+  frame_height: 480
+
+  # HSV color threshold bounds (Default: bright blue object)
+  hsv_lower: [95, 100, 80]
+  hsv_upper: [135, 255, 255]
+  min_area_px: 500               # Ignore noise smaller than this pixel area
+
+  # Fixed pointer contact height Z above table surface (meters)
+  target_z_m: 0.015
+
+  # 4-point workspace calibration (Order: Top-Left, Top-Right, Bottom-Right, Bottom-Left)
+  pixel_corners:
+    - [120, 80]
+    - [520, 80]
+    - [560, 420]
+    - [80, 420]
+  world_corners_m:
+    - [0.24, 0.12]
+    - [0.24, -0.12]
+    - [0.10, -0.12]
+    - [0.10, 0.12]
