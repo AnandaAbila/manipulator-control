@@ -1,0 +1,5 @@
+arm_dimensions:
+  d1: 0.118743   # Base height to shoulder axis J2 (m)
+  l2: 0.114490   # Shoulder J2 to elbow J3 (m)
+  l3: 0.129500   # Elbow J3 to wrist J4 (m)
+  l4: 0.075000   # Wrist J4 to straight pointer tip TCP (m)

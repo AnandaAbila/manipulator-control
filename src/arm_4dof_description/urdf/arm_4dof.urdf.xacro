@@ -1,0 +1,124 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="arm_4dof">
+
+  <!-- Load shared dimensions from YAML -->
+  <xacro:property name="yaml_file" value="$(find arm_4dof_description)/config/arm_dimensions.yaml" />
+  <xacro:property name="dims" value="${xacro.load_yaml(yaml_file)['arm_dimensions']}" />
+
+  <xacro:property name="d1" value="${dims['d1']}" />
+  <xacro:property name="l2" value="${dims['l2']}" />
+  <xacro:property name="l3" value="${dims['l3']}" />
+  <xacro:property name="l4" value="${dims['l4']}" />
+
+  <!-- Materials -->
+  <material name="base_grey">
+    <color rgba="0.25 0.25 0.28 1.0" />
+  </material>
+  <material name="arm_orange">
+    <color rgba="0.90 0.40 0.10 1.0" />
+  </material>
+  <material name="arm_white">
+    <color rgba="0.88 0.88 0.90 1.0" />
+  </material>
+  <material name="pointer_blue">
+    <color rgba="0.10 0.55 0.90 1.0" />
+  </material>
+
+  <!-- Base Link -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.005" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.050" length="0.010" />
+      </geometry>
+      <material name="base_grey" />
+    </visual>
+  </link>
+
+  <!-- Joint 1: Base Yaw (Z-axis) -->
+  <joint name="joint_1" type="revolute">
+    <parent link="base_link" />
+    <child link="link_1" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14159" upper="3.14159" effort="10.0" velocity="2.0" />
+  </joint>
+
+  <link name="link_1">
+    <visual>
+      <origin xyz="0 0 ${d1 / 2.0}" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.032" length="${d1}" />
+      </geometry>
+      <material name="arm_white" />
+    </visual>
+  </link>
+
+  <!-- Joint 2: Shoulder Pitch (Y-axis) -->
+  <joint name="joint_2" type="revolute">
+    <parent link="link_1" />
+    <child link="link_2" />
+    <origin xyz="0 0 ${d1}" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.5708" upper="1.5708" effort="10.0" velocity="2.0" />
+  </joint>
+
+  <link name="link_2">
+    <visual>
+      <origin xyz="${l2 / 2.0} 0 0" rpy="0 1.5708 0" />
+      <geometry>
+        <cylinder radius="0.018" length="${l2}" />
+      </geometry>
+      <material name="arm_orange" />
+    </visual>
+  </link>
+
+  <!-- Joint 3: Elbow Pitch (Y-axis) -->
+  <joint name="joint_3" type="revolute">
+    <parent link="link_2" />
+    <child link="link_3" />
+    <origin xyz="${l2} 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.3562" upper="2.3562" effort="10.0" velocity="2.0" />
+  </joint>
+
+  <link name="link_3">
+    <visual>
+      <origin xyz="${l3 / 2.0} 0 0" rpy="0 1.5708 0" />
+      <geometry>
+        <cylinder radius="0.015" length="${l3}" />
+      </geometry>
+      <material name="arm_white" />
+    </visual>
+  </link>
+
+  <!-- Joint 4: Wrist Pitch (Y-axis) -->
+  <joint name="joint_4" type="revolute">
+    <parent link="link_3" />
+    <child link="link_4" />
+    <origin xyz="${l3} 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.5708" upper="1.5708" effort="10.0" velocity="2.0" />
+  </joint>
+
+  <!-- Link 4: Straight Pointer Rod -->
+  <link name="link_4">
+    <visual>
+      <origin xyz="${l4 / 2.0} 0 0" rpy="0 1.5708 0" />
+      <geometry>
+        <cylinder radius="0.004" length="${l4}" />
+      </geometry>
+      <material name="pointer_blue" />
+    </visual>
+  </link>
+
+  <!-- Tool Center Point (Pointer Tip) -->
+  <joint name="tcp_joint" type="fixed">
+    <parent link="link_4" />
+    <child link="tcp_link" />
+    <origin xyz="${l4} 0 0" rpy="0 0 0" />
+  </joint>
+
+  <link name="tcp_link" />
+
+</robot>
